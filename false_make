@@ -1,0 +1,36 @@
+#!/bin/bash
+
+case $1 in
+    install)
+        rm -rf build
+        mkdir build && cd build && conan install .. --build=missing
+        cd ..
+        ;;
+    make)
+        cd build
+        cmake .. -G "Unix Makefiles" && cmake --build .
+        make
+        cd ..
+        ;;
+    clean)
+        rm r-type_client
+        rm r-type_server
+        ;;
+    fclean)
+        rm r-type_client
+        rm r-type_server
+        rm -rf build
+        ;;
+    re)
+        rm r-type_client
+        rm r-type_server
+        rm -rf build
+        mkdir build && cd build && conan install .. --build=missing
+        cmake .. -G "Unix Makefiles" && cmake --build .
+        make
+        cd ..
+        ;;
+    *)
+        echo unknown error
+        ;;
+esac
